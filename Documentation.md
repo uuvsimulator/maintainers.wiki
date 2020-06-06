@@ -15,11 +15,11 @@ It is first necessary to clone the [uuv_simulator_docs](https://github.com/uuvsi
 git clone git@github.com:uuvsimulator/uuv_simulator_docs.git
 ```
 
-the create a Python `virtualenv` with the necessary tools. Install `sudo apt install python3-pip` and `sudo pip3 install virtualenv`. Then run
+the create a Python `virtualenv` with the necessary tools. Install `sudo apt install virtualenv`. Then run
 
 ```bash
 cd uuv_simulator_docs
-python3 -m venv venv
+virtualenv -p python2 venv
 . venv/bin/activate
 pip install -r requirements.txt
 ```
