@@ -19,7 +19,8 @@ the create a Python `virtualenv` with the necessary tools. Install `sudo apt ins
 
 ```bash
 cd uuv_simulator_docs
-virtualenv -p python3 venv
+python3 -m venv venv
+. venv/bin/activate
 pip install -r requirements.txt
 ```
 
@@ -42,7 +43,33 @@ Updating any of the Markdown files in the configuration file will lead to change
 The main website structure is:
 
 > [Main page](https://uuvsimulator.github.io/)
->> General information about the project, links to videos and badges to build status for each repository. This >> section includes information on package installation, quick start, useful bibliography and FAQ.
+
+General information about the project, links to videos and badges to build status for each repository. This section includes information on package installation, quick start, useful bibliography and FAQ.
 
 > [UUV Simulator](https://uuvsimulator.github.io/packages/uuv_simulator/intro/)
->> The 
+
+The documentation of the main [`uuv_simulator`](https://github.com/uuvsimulator/uuv_simulator) project. It includes user guide, overview of the packages, C++ and Python API documentations.
+
+> [Plume Simulator](https://uuvsimulator.github.io/packages/uuv_plume_simulator/intro/)
+
+Documenation of the passive turbulent plume simulator.
+
+> [RexROV 2](https://uuvsimulator.github.io/packages/rexrov2/intro/)
+
+RexROV 2 model documentation.
+
+> [ECA A9](https://uuvsimulator.github.io/packages/eca_a9/intro/)
+
+ECA A9 AUV model documentation.
+
+> [LAUV](https://uuvsimulator.github.io/packages/lauv_gazebo/intro/)
+
+LAUV model documentation.
+
+> [Desistek SAGA ROV](https://uuvsimulator.github.io/packages/desistek_saga/intro/)
+
+Desistek SAGA ROV model documentation.
+
+> [About](https://uuvsimulator.github.io/about/license/)
+
+Mainly license information. 
