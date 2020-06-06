@@ -40,7 +40,8 @@ The configuration of the documentation page's structure can be seen in the [`mkd
 It consists mainly of:
 
 > [Introduction](https://uuvsimulator.github.io/)
-  General information about the project, links to videos and badges to build status for each repository
+  
+General information about the project, links to videos and badges to build status for each repository
 
 * Introduction
 * Features
