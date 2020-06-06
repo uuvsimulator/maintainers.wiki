@@ -23,8 +23,19 @@ python3 -m venv venv
 . venv/bin/activate
 pip install -r requirements.txt
 ```
-
 This will install `mkdocs` and other packages that compiles the documentation. 
+
+You will also need to install `doxygen` as
+
+```bash
+sudo apt install doxygen
+```
+and the tools to generate Markdown files from the Doxygen output. For that install `npm` using the instructions from this [website](https://linuxize.com/post/how-to-install-node-js-on-ubuntu-18.04/). 
+After the `npm` installation, run
+
+```bash
+npm install moxygen
+```
 
 In the next step, it is necessary to clone the `uuvsimulator.github.io` repository where the HTML files must be pushed to update the pages. To do this, run 
 
