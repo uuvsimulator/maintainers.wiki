@@ -36,20 +36,13 @@ The `site` folder is ignored in the `uuv_simulator_docs` repository, so changes 
 
 ## Page structure
 
-The configuration of the documentation page's structure can be seen in the [`mkdocs.yml`](https://github.com/uuvsimulator/uuv_simulator_docs/blob/master/mkdocs.yml) file.
-It consists mainly of:
+The configuration of the documentation page's structure can be seen in the [`mkdocs.yml`](https://github.com/uuvsimulator/uuv_simulator_docs/blob/master/mkdocs.yml) file. 
+Updating any of the Markdown files in the configuration file will lead to changes in the GitHub Page after the documentation is compiled with `mkdocs`.
 
-> [Introduction](https://uuvsimulator.github.io/)
-  
-General information about the project, links to videos and badges to build status for each repository
+The main website structure is:
 
-* Introduction
-* Features
-* User Guide
-* Packages
-* C++ API
-* Python API
-* Pages from each of the project's repositories
-* FAQ
-* Useful bibliography
-* About: License information
+> [Main page](https://uuvsimulator.github.io/)
+>> General information about the project, links to videos and badges to build status for each repository. This >> section includes information on package installation, quick start, useful bibliography and FAQ.
+
+> [UUV Simulator](https://uuvsimulator.github.io/packages/uuv_simulator/intro/)
+>> The 
