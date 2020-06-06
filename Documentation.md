@@ -7,7 +7,7 @@ The documentation pages are generated using [GitHub Pages](https://pages.github.
 * **Source Markdown files:** https://github.com/uuvsimulator/uuv_simulator_docs
 * **HTML files:** https://github.com/uuvsimulator/uuvsimulator.github.io
 
-# Setting up the sources files locally
+## Setting up the sources files locally
 
 It is first necessary to clone the [uuv_simulator_docs](https://github.com/uuvsimulator/uuv_simulator_docs) repository. The generation of the documentation from Markdown to HTML is done by using [MkDocs](https://www.mkdocs.org/). To run the `mkdocs` and update the documentation pages, clone the repository as
 
@@ -33,3 +33,22 @@ git clone https://github.com/uuvsimulator/uuvsimulator.github.io.git site
 ```
 
 The `site` folder is ignored in the `uuv_simulator_docs` repository, so changes in there are going to be only related to the `uuvsimualator.github.io` repository.
+
+## Page structure
+
+The configuration of the documentation page's structure can be seen in the [`mkdocs.yml`](https://github.com/uuvsimulator/uuv_simulator_docs/blob/master/mkdocs.yml) file.
+It consists mainly of:
+
+> [Introduction](https://uuvsimulator.github.io/)
+  General information about the project, links to videos and badges to build status for each repository
+
+* Introduction
+* Features
+* User Guide
+* Packages
+* C++ API
+* Python API
+* Pages from each of the project's repositories
+* FAQ
+* Useful bibliography
+* About: License information
