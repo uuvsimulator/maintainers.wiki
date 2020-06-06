@@ -14,12 +14,21 @@ It is first necessary to clone the [uuv_simulator_docs](https://github.com/uuvsi
 ```bash
 git clone git@github.com:uuvsimulator/uuv_simulator_docs.git
 ```
-
-the create a Python `virtualenv` with the necessary tools. Install `sudo apt install virtualenv`. Then run
+First, install `pydoc-markdown` in the version `2.0.0` (due to most of the ROS dependencies being only available in Python 2.x, the processing of the Python modules to generate documentation has to be done in Python 2.x).
 
 ```bash
+sudo pip2 install pydoc-markdown==2.0.0
+```
+
+Next, the create a Python `venv` with the necessary tools. Install `sudo apt install python3-pip`. Then run
+
+```bash
+sudo python3 -m pip install pip --upgrade # Update pip3
+sudo pip3 install venv
+
+# Create the virtual environment
 cd uuv_simulator_docs
-virtualenv -p python2 venv
+python3 -m venv venv
 . venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -48,8 +57,8 @@ The `site` folder is ignored in the `uuv_simulator_docs` repository, so changes 
 
 ## Page structure
 
-The configuration of the documentation page's structure can be seen in the [`mkdocs.yml`](https://github.com/uuvsimulator/uuv_simulator_docs/blob/master/mkdocs.yml) file. 
-Updating any of the Markdown files in the configuration file will lead to changes in the GitHub Page after the documentation is compiled with `mkdocs`.
+The configuration of the documentation page's structure can be seen in the [`mkdocs.yml`](https://github.com/uuvsimulator/uuv_simulator_docs/blob/master/mkdocs.yml). 
+Updating any of the Markdown files in the [`docs` folder](https://github.com/uuvsimulator/uuv_simulator_docs/tree/master/docs) will lead to changes in the GitHub Page after the documentation is compiled with `mkdocs`.
 
 The main website structure is:
 
@@ -84,3 +93,50 @@ Desistek SAGA ROV model documentation.
 > [About](https://uuvsimulator.github.io/about/license/)
 
 Mainly license information. 
+
+## Build the page
+
+To build the page, be sure to have built and sourced the following packages
+
+* `uuv_simulator`
+* `rexrov2`
+* `desistek_saga`
+* `eca_a9`
+* `lauv_gazebo`
+* `uuv_plume_simulator`
+
+or use the [`vcs` file](https://github.com/uuvsimulator/maintainers/blob/master/workspaces/uuv_simulator_full.repos) as
+
+```bash
+cd $HOME/catkin_ws/src
+vcs import < uuv_simulator_full.repos
+rosdep update
+rosdep install --from-paths src --ignore-src -r -y
+```
+
+then build and source the workspace.
+
+To then generate the documentation pages, run
+
+```bash
+cd PATH/uuv_simulation_docs
+./build
+```
+
+You can check the pages locally before pushing the changes by running
+
+```bash
+mkdocs serve
+```
+
+## Updating `uuv_simulator.github.io`
+
+After building the page, the HTML files will be stored in the `site` folder, which is already assigned as the local copy of the `uuv_simulator.github.io`. 
+To push the changes, just run
+
+```bash
+cd site
+git add .
+git commit -s -m "Updating documentation"
+git push origin master
+```
